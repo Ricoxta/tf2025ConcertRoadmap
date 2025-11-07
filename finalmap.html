@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz 2 Leaflet Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"/>
+</head>
+<body>
+    
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src='cities.js'></script>
+    <script src="travels.js"></script>
+    <script src="leaflet-ant-path-bower-master/dist/leaflet-ant-path.js"></script>
+
+    <h1 style="font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;">
+        Tiffany Day Concert Tour
+    </h1>
+    
+    <h3 style="font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;"> 
+        Ricardo Torres Arevalo
+        <br>
+        GEOG 465
+        <br>
+        3/12/2025
+    </h3>
+
+    <div id="mapid" style="height: 700px; width: auto; margin: auto"></div>
+    
+    <h2 style="font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;">
+         Description
+    </h2>
+    
+    <p style="font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;"> 
+        This is a map on the 2025 concert tour by Tiffany Day! The intended audience would be concert goers who would want to see what the venues look like for their respective cities. 
+        There are also links to the venue websites so people can purchase tickets with the name of the venue shown at the top of the popup.
+        The markers are signifiers of what concerts have passed with <img src="https://images.squarespace-cdn.com/content/v1/637d57dd5eff390eb0e98337/14c9b2d8-ebcc-49b1-9a68-09b78160baca/BUNN.png" style="height: 35px; width: 305x;"> and upcoming shows with <img src="https://images.squarespace-cdn.com/content/v1/637d57dd5eff390eb0e98337/241dfe1b-dbe8-4e38-be31-f30e479aa0ad/favicon.ico?format=100w" style="height: 30px; width: 30px;"> 
+        so concert goers can know if it is too late or not. There is also a popup on each city that tells the concert goer whether Tiffany Day has already been in their city or not. 
+        I used the Atlas basemap since there was some navigation shown on the map with the polylines being the routes she has taken while on her tour. It was also pretty minimalist since stuff
+        like topography was not needed on this map. Due to time constraints, I was not able to map out a flight path to the east coast to map
+        those shows. I decided to use the ant path plugin to show the direction she took while she was on tour on the west coast which you can see starts from 
+        San Francisco to Los Angeles, San Diego, Portland, and ends off with Seattle and all of them are different lines between each of those cities. 
+        I would have liked to add popups to the ant paths to say what cities she went from so like the path from San Francisco to Los Angeles
+        would have stated that, but I was not able to figure out the popup while also using the plugin.
+    </p>
+
+    <br>
+    <h5 style="font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;">
+        Credits: Basemap: Thunderforest, Assets: <a href="https://tiffdidwhat.com/" target="_blank">Tiffany Day</a>
+    </h5>
+    <script> 
+        var mymap = L.map('mapid', {center: [39.816448, -98.217773], zoom: 5});
+
+         L.tileLayer('http://{s}.tile.thunderforest.com/atlas/{z}/{x}/{y}.png?apikey=09259dcd0f0648a9aa205af6048d3bd6').addTo(mymap);
+
+
+         // - - - - - - - - - - MARKERS - - - - - - - - - - - - -
+        // today's date
+        var todaysDate = new Date().toLocaleDateString();
+
+        // styling of markers for upcoming shows
+        var upcomingBunny = L.icon({
+            iconUrl: 'https://images.squarespace-cdn.com/content/v1/637d57dd5eff390eb0e98337/241dfe1b-dbe8-4e38-be31-f30e479aa0ad/favicon.ico?format=100w',
+            shadowUrl: 'https://static.vecteezy.com/system/resources/previews/021/104/601/non_2x/transparent-drop-shadow-effect-free-png.png',
+            iconSize: [38, 38],
+            shadowSize: [38,100]
+        })
+
+        // styling of markers for past shows
+        var doneBunny = L.icon({
+            iconUrl: 'https://images.squarespace-cdn.com/content/v1/637d57dd5eff390eb0e98337/14c9b2d8-ebcc-49b1-9a68-09b78160baca/BUNN.png',
+            shadowUrl: 'https://static.vecteezy.com/system/resources/previews/021/104/601/non_2x/transparent-drop-shadow-effect-free-png.png',
+            iconSize: [60, 60],
+            shadowSize: [38,30],
+            shadowAnchor: [20,5]
+        })
+
+        // PAST SHOWS
+         var sfSpot = L.marker([37.775528, -122.437641], {
+            date: '2/19/2025',
+            name: 'The Independent'
+         }).bindPopup('<h2>The Independent</h2> <img src=venueImages/independent.jpg width=300px height:400px> <a href=https://www.theindependentsf.com/ target=_blank>Website!</a> <br>');
+        
+         var laSpot = L.marker([34.062707, -118.348913], {
+            date: '2/22/2025',
+            name: 'El Rey'
+         }).bindPopup('<h2> El Rey</h2> <img src=venueImages/elRey.jpg width= 300px height: 400px> <a href=https://www.theelrey.com/ target=_blank> Website! </a>');
+         
+         var sdSpot = L.marker([32.719440, -117.168061],{
+            date: '2/23/2025',
+            name: 'Music Box'
+         }).bindPopup('<h2> Music Box</h2> <img src=venueImages/musicBox.jpg width= 300px height: 400px> <a href=https://musicboxsd.com/ target=_blank> Website! </a>');
+         
+         var portSpot = L.marker([45.517464, -122.655379], {
+            date: '2/26/2025',
+            name: 'Holocene'
+         }).bindPopup('<h2> Holocene</h2> <img src=venueImages/Holocene.jpg width= 300px height: 400px> <a href=https://www.holocene.org/ target=_blank> Website! </a>');
+
+         var seattleSpot = L.marker([47.617704, -122.353975], {
+            date: '2/27/2025',
+            name: "Madame Lous's"
+         }).bindPopup("<h2> Madame Lou's</h2> <img src=venueImages/madamelous.png width= 300px height: 400px> <a href=https://www.thecrocodile.com/madame-lous target=_blank> Website! </a>")
+         
+         var dcSpot = L.marker([38.918158, -77.023647], {
+            date: '3/11/2025',
+            name: "The Atlantis"
+         }).bindPopup("<h2> The Atlantis</h2> <img src=venueImages/theAtlantis.jpg width= 300px height: 400px> <a href=https://theatlantis.com/ target=_blank> Website! </a>");
+
+
+         var camSpot =L.marker([42.374018, -71.120678], {
+            date: '3/12/2025',
+            name: "Sinclair Music Hall"
+         }).bindPopup("<h2> Sinclair Music Hall</h2> <img src=venueImages/sinclairMusic.jpg width= 300px height: 400px> <a href=https://www.sinclaircambridge.com/ target=_blank> Website! </a>");
+
+        // UPCOMING (as of March 12, 2025)
+         var nycSpot = L.marker([ 40.743075, -74.005722], {
+            date: '3/13/2025',
+            name: "Racket"
+         }).bindPopup("<h2> Racket</h2> <img src=venueImages/racket.png width= 300px height: 400px> <a href=https://racketnyc.com/ target=_blank> Website! </a>");
+         var chiSpot = L.marker([41.939735, -87.680951], {
+            date: '3/15/2025',
+            name: "Beat Kitchen"
+         }).bindPopup("<h2> Beat Kitchen</h2> <img src=venueImages/beatKitchen.webp width= 300px height: 400px> <a href=https://beatkitchen.com/ target=_blank> Website! </a>");
+         var torSpot = L.marker([43.661768, -79.369203], {
+            date: '3/18/2025',
+            name: "Longboat Hall"
+         }).bindPopup("<h2> Longboat Hall</h2> <img src=venueImages/longboat.jpg width= 300px height: 400px> <a href=https://thegreathall.ca/longboat-hall/ target=_blank> Website! </a>");
+
+         // - - - - - - POLYGONS - - - - - - -
+         var cities = L.geoJSON(myData, { onEachFeature:cityInfo, style: function(feature) {
+            return {
+                color: "deeppink",
+                weight: 5
+            }
+         }}).addTo(mymap);
+
+         // Function to tell the concert goers if Tiffany Day has been in the city already or not when clicked
+         function cityInfo(feature, layer) {
+            if(feature.properties.Date < todaysDate) {
+                layer.bindPopup(feature.properties.CityName + " has already been visited :(")
+            } else {
+                layer.bindPopup(feature.properties.CityName + " is still waiting on their show!")
+            }
+            layer.on('mouseclick', function(){layer.openPopup()})
+            console.log('clicked')
+         }
+
+         // - - - - - - LINES - - - - - - - 
+         
+         // using the ant path plugin to animate the tour path 
+         var line = L.geoJSON(tourPaths, {
+            onEachFeature: function(feature, layer) {
+                var swappedCoords = feature.geometry.coordinates.map(latlng => [latlng[1], latlng[0]]);
+                var tourPath = L.polyline.antPath(swappedCoords, {
+                    weight: 3,
+                    color: 'green'
+                }).addTo(mymap);
+
+                layer.bindPopup("This was the path from " + feature.properties.path);
+                layer.on('mouseclick', function(){layer.openPopup(); console.log('sup')})
+                
+            }
+         }).addTo(mymap);
+
+
+
+        // - - - - - - - LAYER GROUPS / CONTROL - - - - - - - 
+        var allShows = L.layerGroup([sfSpot, laSpot, sdSpot, portSpot, seattleSpot, dcSpot, camSpot, nycSpot, chiSpot, torSpot]).addTo(mymap);
+        var upcomingShows = L.layerGroup([]);
+        var pastShows = L.layerGroup([]);
+        
+        // changing style of marker depending on whether show is before or after today's date
+        allShows.eachLayer(function iconFunction(marker) {
+            if(marker.options.date <= todaysDate){
+                marker.setIcon(doneBunny);
+                pastShows.addLayer(marker);
+            } else {
+                marker.setIcon(upcomingBunny);
+                upcomingShows.addLayer(marker);
+            }
+
+        })
+        
+        // map overlays for everything, only past shows, or only upcoming shows
+        var overlayMaps = {'All Shows': allShows, 'Past Shows': pastShows, 'Upcoming Shows': upcomingShows}
+        var layerControl = L.control.layers(overlayMaps).addTo(mymap);
+
+
+    </script>
+
+</body>
+</html>
